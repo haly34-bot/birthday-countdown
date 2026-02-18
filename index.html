@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Counting Down 🌙</title>
+<title>Happy bday👀💛🌙</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
@@ -195,18 +195,15 @@ that feels genuinely peaceful.`,
 
 `Day 5 👀
 
-May today remind you
-that you’re more capable
-than you pretend to be.`,
+Hope uh take a good care of our baby which is in ur pet😂😂.`,
 
 `Day 6 🌌
 
-Almost your day.
 
-Thank you for bringing smile on ppls face.`,
+Nothing much 😌🍼.`,
 
 `Day 7 🎇
-
+HAPPIEST BDAY 🎉🎀
 I just wish uh always be happy.
 
 And honestly?
@@ -229,53 +226,114 @@ document.getElementById("dailyMessage").innerText="Something special is coming�
 }
 
 /* 3 QUIZZES PER DAY DIFFERENT */
+/* 1 QUIZ PER DAY WITH DIFFERENT RESPONSES */
 function loadQuizzes(day){
 const container=document.getElementById("quizContainer");
 container.innerHTML="";
 
 const quizData=[
 [
-["You overthink at…","2AM","All day","Only important things"],
-["Your hidden skill?","Making people comfortable","Sarcasm","Pretending you're fine"],
-["You act calm but…","Notice everything","Remember everything","Feel everything"]
+{
+question:"You overthink at…",
+options:[
+["2AM","Late night thoughts hit different huh 😌🌙"],
+["All day","Your brain never clocks out… impressive honestly 👀"],
+["Only important things","Selective overthinking? That’s dangerous intelligence."]
+]
+}
 ],
 [
-["Biggest flex?","Patience","Humor","Emotional control"],
-["When annoyed you…","Go silent","Laugh it off","Overanalyze"],
-["People misunderstand your…","Silence","Jokes","Depth"]
+{
+question:"Biggest flex?",
+options:[
+["Patience","Not everyone has that calm power. It’s rare."],
+["Humor","You disarm situations without people even realizing."],
+["Emotional control","That quiet control? It says more than loud reactions."]
+]
+}
 ],
 [
-["You secretly like…","Deep talks","Winning arguments","Attention"],
-["Your vibe is…","Lowkey intense","Soft but strong","Unpredictable"],
-["You are dangerous because…","You think deeply","You stay calm","You care quietly"]
+{
+question:"You secretly like…",
+options:[
+["Deep talks","Surface level isn’t your thing. You notice depth."],
+["Winning arguments","Competitive but lowkey smooth about it."],
+["Attention","Not too much… just from the right person maybe? 😌"]
+]
+}
+],
+[
+{
+question:"You act calm but…",
+options:[
+["Notice everything","Nothing escapes you. You just don’t react."],
+["Remember everything","Silent memory bank activated."],
+["Feel everything","Soft heart hidden behind composure."]
+]
+}
+],
+[
+{
+question:"When annoyed you…",
+options:[
+["Go silent","That silence is louder than words."],
+["Laugh it off","Defense mechanism but smooth one."],
+["Overanalyze","You replay things like a detective."]
+]
+}
+],
+[
+{
+question:"Your vibe is…",
+options:[
+["Lowkey intense","Quiet storm energy."],
+["Soft but strong","Balanced. That’s powerful."],
+["Unpredictable","Keeps people slightly curious."]
+]
+}
+],
+[
+{
+question:"You are dangerous because…",
+options:[
+["You think deeply","Depth is attractive. And powerful."],
+["You stay calm","Composure wins battles."],
+["You care quietly","That silent care? It matters more than you show."]
+]
+}
 ]
 ];
 
-let selected=quizData[day%3];
+let selected=quizData[day % quizData.length][0];
 
-selected.forEach(q=>{
 let box=document.createElement("div");
 box.className="card";
+
 let question=document.createElement("div");
-question.innerText=q[0];
+question.innerText=selected.question;
 box.appendChild(question);
 
-for(let i=1;i<q.length;i++){
+selected.options.forEach(opt=>{
 let btn=document.createElement("button");
 btn.className="option";
-btn.innerText=q[i];
+btn.innerText=opt[0];
+
 btn.onclick=function(){
+let existing=box.querySelector(".response");
+if(existing) existing.remove();
+
 let res=document.createElement("div");
 res.className="response";
-res.innerText="That answer says more than you think 😌";
+res.innerText=opt[1];
 box.appendChild(res);
 };
+
 box.appendChild(btn);
-}
+});
 
 container.appendChild(box);
-});
 }
+
 
 /* Countdown */
 setInterval(()=>{
