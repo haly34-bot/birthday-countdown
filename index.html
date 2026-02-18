@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Counting Down 🌙</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html,body{
+margin:0;
+padding:0;
+font-family:'Georgia',serif;
+color:white;
+text-align:center;
+overflow-x:hidden;
+background:linear-gradient(-45deg,#1a1a2e,#302b63,#3a1c71,#1f4068);
+background-size:400% 400%;
+animation:bgMove 18s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+h1{
+margin-top:30px;
+font-size:clamp(26px,6vw,42px);
+text-shadow:0 0 20px rgba(255,150,220,0.7);
+}
+
+#countdown{
+font-size:clamp(16px,4vw,22px);
+margin-bottom:15px;
+text-shadow:0 0 10px pink;
+}
+
+.card{
+width:92%;
+max-width:600px;
+margin:18px auto;
+padding:22px;
+border-radius:25px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(18px);
+box-shadow:0 0 40px rgba(255,150,220,0.3);
+animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+button.option{
+display:block;
+width:90%;
+margin:8px auto;
+padding:12px;
+border:none;
+border-radius:25px;
+cursor:pointer;
+background:rgba(255,255,255,0.15);
+color:white;
+transition:0.3s;
+}
+
+button.option:hover{
+background:rgba(255,150,220,0.5);
+transform:scale(1.05);
+}
+
+.response{
+margin-top:8px;
+font-size:14px;
+animation:fadeUp 0.5s ease;
+}
+
+/* Romantic floating hearts */
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:18px;
+color:rgba(255,150,200,0.7);
+animation:floatUp linear infinite;
+pointer-events:none;
+}
+
+@keyframes floatUp{
+from{transform:translateY(0);}
+to{transform:translateY(-110vh);}
+}
+
+/* Birthday Popup */
+#birthdayPopup{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:90%;
+max-width:500px;
+padding:40px;
+border-radius:35px;
+background:rgba(30,10,50,0.97);
+box-shadow:0 0 100px rgba(255,100,200,0.9);
+font-size:clamp(18px,4vw,24px);
+z-index:1000;
+animation:zoomIn 1.5s ease;
+}
+
+@keyframes zoomIn{
+from{opacity:0; transform:translate(-50%,-50%) scale(0.6);}
+to{opacity:1; transform:translate(-50%,-50%) scale(1);}
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Counting Down ✨</h1>
+<div id="countdown"></div>
+
+<div class="card" id="dailyMessage"></div>
+<div id="quizContainer"></div>
+
+<div id="birthdayPopup">
+🎂 HAPPY BIRTHDAY Mr Ram✨💖 <br><br>
+
+From random conversations<br>
+to something that quietly stayed...<br><br>
+
+I hope this year gives you growth,<br>
+clarity,<br>
+unexpected wins,<br>
+and moments that genuinely make you smile.<br><br>
+
+You deserve peace.<br>
+You deserve success.<br>
+And extra happiness too. 💫
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+const now=new Date();
+const year=now.getFullYear();
+const startDate=new Date(year,1,18);
+const birthday=new Date(year,1,25);
+
+if(now>birthday){
+birthday.setFullYear(year+1);
+startDate.setFullYear(year+1);
+}
+
+const diff=Math.floor((now-startDate)/(1000*60*60*24));
+
+/* 7 DAYS UNIQUE WISHES */
+const messages=[
+`Day 1 🌙
+
+It’s funny how someone online
+can slowly become part of your routine.
+
+Wishing you calm thoughts
+and unexpected smiles .`,
+
+`Day 2 ✨
+
+May today give you clarity
+for things you’ve been quietly figuring out.
+
+And less overthinking… please.`,
+
+`Day 3 💫
+
+I hope you realize
+you handle more than you show.
+
+That strength? It’s impressive.`,
+
+`Day 4 🌿
+
+Wishing you focus,
+confidence,
+and
+that feels genuinely peaceful.`,
+
+`Day 5 👀
+
+May today remind you
+that you’re more capable
+than you pretend to be.`,
+
+`Day 6 🌌
+
+Almost your day.
+
+Thank you for bringing smile on ppls face.`,
+
+`Day 7 🎇
+
+I just wish uh always be happy.
+
+And honestly?
+You deserve a good years ahead.`
+];
+
+/* DAILY LOGIC */
+if(diff>=0 && diff<7){
+document.getElementById("dailyMessage").innerText=messages[diff];
+loadQuizzes(diff);
+}
+else if(now.toDateString()===birthday.toDateString()){
+document.getElementById("dailyMessage").style.display="none";
+document.getElementById("quizContainer").style.display="none";
+document.getElementById("birthdayPopup").style.display="block";
+startFireworks();
+}
+else{
+document.getElementById("dailyMessage").innerText="Something special is coming…";
+}
+
+/* 3 QUIZZES PER DAY DIFFERENT */
+function loadQuizzes(day){
+const container=document.getElementById("quizContainer");
+container.innerHTML="";
+
+const quizData=[
+[
+["You overthink at…","2AM","All day","Only important things"],
+["Your hidden skill?","Making people comfortable","Sarcasm","Pretending you're fine"],
+["You act calm but…","Notice everything","Remember everything","Feel everything"]
+],
+[
+["Biggest flex?","Patience","Humor","Emotional control"],
+["When annoyed you…","Go silent","Laugh it off","Overanalyze"],
+["People misunderstand your…","Silence","Jokes","Depth"]
+],
+[
+["You secretly like…","Deep talks","Winning arguments","Attention"],
+["Your vibe is…","Lowkey intense","Soft but strong","Unpredictable"],
+["You are dangerous because…","You think deeply","You stay calm","You care quietly"]
+]
+];
+
+let selected=quizData[day%3];
+
+selected.forEach(q=>{
+let box=document.createElement("div");
+box.className="card";
+let question=document.createElement("div");
+question.innerText=q[0];
+box.appendChild(question);
+
+for(let i=1;i<q.length;i++){
+let btn=document.createElement("button");
+btn.className="option";
+btn.innerText=q[i];
+btn.onclick=function(){
+let res=document.createElement("div");
+res.className="response";
+res.innerText="That answer says more than you think 😌";
+box.appendChild(res);
+};
+box.appendChild(btn);
+}
+
+container.appendChild(box);
+});
+}
+
+/* Countdown */
+setInterval(()=>{
+const now=new Date();
+let distance=birthday-now;
+let d=Math.floor(distance/(1000*60*60*24));
+let h=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+let m=Math.floor((distance%(1000*60*60))/(1000*60));
+let s=Math.floor((distance%(1000*60))/1000);
+document.getElementById("countdown").innerHTML=`⏳ ${d}d ${h}h ${m}m ${s}s`;
+},1000);
+
+/* Romantic floating hearts */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerText="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),9000);
+},800);
+
+/* Fireworks */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function startFireworks(){
+setInterval(()=>{
+let x=Math.random()*canvas.width;
+let y=Math.random()*canvas.height/2;
+for(let i=0;i<100;i++){
+ctx.beginPath();
+ctx.arc(x+Math.random()*120-60,y+Math.random()*120-60,2,0,2*Math.PI);
+ctx.fillStyle="rgba(255,100,200,0.9)";
+ctx.fill();
+}
+},500);
+}
+</script>
+
+</body>
+</html>
